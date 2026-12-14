@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "80962343d94556d2d2a325db5c68a304a2e8ba9954deee141d9f96304becb81b",
-      "source": {
-        "revision": "d8a93af1f467e2e54a9b5127afac2f0af94b2ad6",
-        "path": "README.md",
-        "sha256": "a6ceeca0d3df65fd3511c2a3c93bab262fb07f14438a01ce05f85dcb4aac2273",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős (1985), print p. 77, cubic growth for sequences of order three. Bloom, Erdős Problem 41, main statement. O’Bryant, arXiv:2607.23795v2, Section 1 and Section 5.2, equation (13), dimension one and order three.",
-        "prior_credit": "Sidon introduced the underlying questions about representations and slow growth. Paul Erdős stated the cubic growth assertion in print in 1985. Martin Helm explicitly attributed the multiset lower-limit conjecture to Erdős in 1996. Thomas F. Bloom indexed the counting question as E41. Kevin O’Bryant restated it for odd orders in 2026."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $N$, write $A(N)=|A\\cap\\{1,\\ldots,N\\}|$. Does every infinite set satisfying the assumptions below obey\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0?$$\nEquivalently, for every positive real $\\varepsilon$ there are arbitrarily large positive integers $N$ with $A(N)<\\varepsilon N^{1/3}$.",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 41 题：三阶无穷 Sidon 集的归一化计数下极限",
           "value": "若命题成立，每个三阶无穷 Sidon 集的计数除以前缀上界的立方根后，都会在任意大的尺度上低于任给正阈值。一个反例须使该比值在所有充分大的尺度上都至少达到某个正阈值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "模型允许零参与三项和，正前缀从一开始。重复加数按重数比较。N=1 的前缀有限，M=0 也须选择正的 N。",
+        "correspondence": {
+          "conclusion": "对每个正实数 ε 和每个自然数下界 M，存在 N≥max(1,M)，使其正前缀计数严格小于 ε 乘以 N 的立方根。",
+          "correspondence": "正分母使比值小于 ε 等价于乘开后的不等式。非负比值在每个尾段低于每个正阈值恰好刻画零下极限。前缀边界的单点变动在归一化后趋零。",
+          "definitions": "非降三元组是三项多重集的唯一排序表示。Set.Icc 1 N 是正整数闭前缀，和 A 的交集有限，ncard 计其元素数。",
+          "hypotheses": "全称量词遍及自然数集。每个 A 必须无穷，且任何两组三项多重集加数都来自 A 时，等和须推出两组一致。",
+          "reviewer": "site-review-N3MVW26Mo3W3A6Pd6Z_9240sGSLpdQ6D3yvfmDGVKao",
+          "scope": "固定范围为 E41 正文的无穷、恰好三项且允许重复的问法。26FA 登记 1977 和 1980 年原刊的零一系数、至多三项的子集和版本。",
+          "source_statement": "E41 网页正文与 Helm 1996 年作者摘要直接询问无穷三阶集合的正前缀立方根归一化下极限是否为零。1985 年第 77 页给出对应的序列增长问法。O’Bryant v2 §5.2 式（13）给出一维三阶的同一问题。"
+        },
+        "dependencies": "冻结 Lean 文件只导入 Mathlib，使用 Multiset 的 card、sum 和等式、Set.Infinite、Set.Icc、Set.ncard 和实数幂。",
+        "domains": "加数、M、N 均为自然数。N 至少为一。ε、转换后的计数和 N 的立方根均在实数域。",
+        "evidence": {
+          "audit_sha256": "35cc576cc9ecaddfba59a0557ef2d30b8842dd463fa813eb9c6a702c8443a71d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d85fd8e5c0cb20d1c5f612e861968fb115640057a3796fb5cb0f364db786bc1"
+        },
+        "nonvacuity": "集合 {4^j | j∈ℕ} 无穷。三项和在各四进制位的系数至多为三，唯一展开决定重数。",
+        "preparer": "site-publication-d8a93af1f467e2e54a9b5127afac2f0af94b2ad6",
+        "reviewer": "site-review-N3MVW26Mo3W3A6Pd6Z_9240sGSLpdQ6D3yvfmDGVKao",
+        "source_sha256": "a6ceeca0d3df65fd3511c2a3c93bab262fb07f14438a01ce05f85dcb4aac2273",
+        "target_digest": "80962343d94556d2d2a325db5c68a304a2e8ba9954deee141d9f96304becb81b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1985), print p. 77, cubic growth for sequences of order three. Bloom, Erdős Problem 41, main statement. O’Bryant, arXiv:2607.23795v2, Section 1 and Section 5.2, equation (13), dimension one and order three.",
+        "path": "README.md",
+        "prior_credit": "Sidon introduced the underlying questions about representations and slow growth. Paul Erdős stated the cubic growth assertion in print in 1985. Martin Helm explicitly attributed the multiset lower-limit conjecture to Erdős in 1996. Thomas F. Bloom indexed the counting question as E41. Kevin O’Bryant restated it for odd orders in 2026.",
+        "revision": "d8a93af1f467e2e54a9b5127afac2f0af94b2ad6",
+        "sha256": "a6ceeca0d3df65fd3511c2a3c93bab262fb07f14438a01ce05f85dcb4aac2273"
+      },
+      "state": "ready",
+      "target_digest": "80962343d94556d2d2a325db5c68a304a2e8ba9954deee141d9f96304becb81b"
     }
   }
 }
