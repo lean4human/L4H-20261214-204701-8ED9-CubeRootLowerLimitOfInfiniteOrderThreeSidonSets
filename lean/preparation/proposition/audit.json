@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许 0 属于 A 并参与求和。若来源将自然数约定为正整数，删去 0 保持无穷性、三重和唯一性与每个正前缀计数。",
+      "clause": "infinite-domain",
+      "conclusion": "每个同时满足两项假设的 A 都要满足其后所有正阈值的计数不等式。",
+      "definitions": "Set ℕ 的元素是从零起的自然数，A.Infinite 表示集合中有无穷多个互异元素。",
+      "dependencies": "自然数集合与 Set.Infinite 由 Mathlib 提供。对每个有限前缀另行取基数，整体无穷性与前缀有限并存。",
+      "hypotheses": "本条的无穷性条件与下一行的三重和唯一性共同限定讨论对象，无穷性针对整个 A。",
+      "nonvacuity": "集合 {4^j | j ∈ ℕ} 含无穷多个互异正数，三项和的四进制各位在 0 到 3 之间，唯一展开恢复重数。",
+      "quantifiers": "外层量词遍及所有自然数集合 A，A.Infinite 作为进入后续三项和假设与增长结论的前提。",
+      "scope_and_credit": "Bloom 的 E41 正文和 Helm 摘要都明确讨论无穷集合。O’Bryant §1 明列自然数从零起。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如同一个 a 可占三个位置。若 A 含 2、3、4，则 2+2+4 与 2+3+3 等和且为不同多重集。",
+      "clause": "exact-triple-sums",
+      "conclusion": "等和推出 I = J，所以可交换加数的位置，出现次数不同的三项和一旦等和即违反假设。",
+      "definitions": "Multiset.card 和 Multiset.sum 都按重数计算。Multiset 的相等恰好表示加数及其重数一致，位置顺序可以改变。",
+      "dependencies": "Multiset 的成员、基数、求和及相等使用 Mathlib 的通常定义。目标第 14 行将此定义作为 A 的假设。",
+      "hypotheses": "各侧的成员条件分别施加在该侧每个加数上，两个 card = 3 保证每边恰好三个位置，再要求两边总和相等。",
+      "nonvacuity": "取四的非负整数次幂。每位至多出现三次，和的四进制展开直接决定三项的重数，包括重复加数。",
+      "quantifiers": "对任意一对自然数多重集 I、J 分别检查每个出现的元素是否属于 A，并在两个基数都为三且等和时推出相等。",
+      "scope_and_credit": "Helm 摘要的 a₁≤a₂≤a₃ 为每个三项多重集取唯一的排序代表。O’Bryant §1 明写多重集相等。26FA 使用至多三个下标的有限集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "区间包含 1 与 N，排除 0。N=1 时只可能数到 1，若前缀内无 A 的元素，该有限交集的真实基数是零。",
+      "clause": "positive-prefix",
+      "conclusion": "ncard 数出 A 在正整数前缀内的元素，随后强制转换至实数，与 ε 乘以实数立方根比较。",
+      "definitions": "在 ℕ 上 Set.Icc 1 N 恰为 {1,…,N}。交集包含关系 A ∩ Icc 1 N ⊆ Icc 1 N 保证其有限，ncard 给出普通自然数基数。",
+      "dependencies": "Set.Icc 及 Set.ncard 由 Mathlib 提供。对有限交集，ncard 等于对应 Finset 的 card，计算避开无穷集合的默认值。",
+      "hypotheses": "无穷性施加于 A。与有界自然数区间相交所得有限性由区间推出，对任意 A 都成立。",
+      "nonvacuity": "例如 A 为四的非负整数次幂时，前缀到 4 的交集是 {1,4}，ncard 为二，尽管 A 自身无穷。",
+      "quantifiers": "前缀规则适用于任意正整数 N。Lean 在选出见证 N 后以 1 ≤ N 保证正性，再用同一个 N 计算交集。",
+      "scope_and_credit": "E41 正文和 Helm 摘要使用正前缀。对整数 N，O’Bryant 的 [0,N) 前缀计数等于本计数加 0 的成员指示量、减 N 的成员指示量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下极限等于零允许归一化计数在另一些尺度上保持正值。正实数分母使两边乘除时保留严格不等号方向。",
+      "clause": "lower-limit",
+      "conclusion": "每个尾段都有小于每个正阈值的值，当且仅当所有尾段的下确界都是零，故恰好给出下极限等于零。",
+      "definitions": "对 N≥1，归一化比值为有限基数除以正的实数立方根。非负数列的下极限是各尾段下确界的上确界。",
+      "dependencies": "依赖有限基数的非负性、正实数的实幂和实数的下确界性质。Lean 直接用不等式表达这一等价条件。",
+      "hypotheses": "使用 A.Infinite 和三项多重集唯一性选定问题对象。归一化等价性只需计数非负与分母正。",
+      "nonvacuity": "阈值条件对无穷的四的整数次幂成立，其正前缀计数至多按对数增长，除以立方根后趋于零。",
+      "quantifiers": "对所有满足假设的 A，Lean 把沿正整数趋于无穷的下极限展开为逐个正阈值、逐个尾段的存在命题。",
+      "scope_and_credit": "Bloom 正文给出立方根归一化下极限，O’Bryant 式（13）取 d=1、h=3 给出同一指数。1985 年印页用序列的三次增长表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M=0 仍要求正见证。取 M 比任给上界大一即可获得严格超过该上界的见证，因此逐尾存在具有任意大所需的强度。",
+      "clause": "positive-thresholds",
+      "conclusion": "见证同时达到指定下界并满足计数严格小于阈值。否定后给出某个合格 A、某个正 ε 和某个尾段，在该尾段的每个正 N 上计数均至少达阈值。",
+      "definitions": "式 (N : ℝ) ^ (1 / 3 : ℝ) 的指数为实数三分之一。N≥1 时它给出正的实数立方根。",
+      "dependencies": "阈值不等式依赖有限前缀基数的自然数到实数转换，以及 Mathlib 实数上的除法和实幂。见证顺序由原有量词直接编码。",
+      "hypotheses": "ε>0 与 N≥1 同时确保阈值 εN^(1/3) 严格为正，M 作为任意尾段起点可以取零。",
+      "nonvacuity": "固定任意极小的正 ε 和任意大的 M，四的非负整数次幂集合仍可在更大的 N 处满足阈值，因为其归一化计数趋于零。",
+      "quantifiers": "每个 A 先固定任意正实数 ε，再对任意自然数 M 取一个依赖它们的见证 N，满足 N≥max(1,M)。",
+      "scope_and_credit": "本条是 E41 和 Helm 下极限问法的等价阈值形式。对同一个正整数集合，计数增长可与 26FA 的序列下标增长形式换算，假设仍取各自的定义。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d85fd8e5c0cb20d1c5f612e861968fb115640057a3796fb5cb0f364db786bc1",
+  "repository": "lean4human/L4H-20261214-204701-8ED9-CubeRootLowerLimitOfInfiniteOrderThreeSidonSets",
+  "reviewer_operation": "site-review-N3MVW26Mo3W3A6Pd6Z_9240sGSLpdQ6D3yvfmDGVKao",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Helm 的非降三元组与 O’Bryant §1 的多重集条件等价，给出了 E41 网页正文中平凡重合的确切含义。1985 年第 77 页的序列增长与正前缀下极限逐集合等价。O’Bryant 式（13）的一维三阶情形与所用前缀至多相差一个元素，归一化差趋零。Lean 的阈值式对每个合格集合与该零下极限等价。若命题为假，否定全称与存在量词即得到一个合格无穷集合和一个正阈值，使每个充分大的正前缀都至少达到该阈值。证明或否证因而完整回答现行 E41。",
+  "source_digest": "a6ceeca0d3df65fd3511c2a3c93bab262fb07f14438a01ce05f85dcb4aac2273",
+  "target_id": "proposition"
+}
