@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A\\subseteq\\mathbb{N}$ be infinite, where $\\mathbb{N}=\\{0,1,2,\\ldots\\}$.",
+      "id": "infinite-domain",
+      "lean_fragment": "∀ A : Set ℕ, A.Infinite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever two multisets of exactly three elements of $A$ have the same sum, assume that they are equal. A summand may occur more than once. Equality of the multisets means the summands and their multiplicities agree up to rearrangement.",
+      "id": "exact-triple-sums",
+      "lean_fragment": "∀ I J : Multiset ℕ,\n    (∀ i ∈ I, i ∈ A) →\n    (∀ j ∈ J, j ∈ A) →\n    I.card = 3 →\n    J.card = 3 →\n    I.sum = J.sum →\n    I = J",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, write $A(N)=|A\\cap\\{1,\\ldots,N\\}|$.",
+      "id": "positive-prefix",
+      "lean_fragment": "∀ M : ℕ, ∃ N : ℕ, 1 ≤ N ∧ M ≤ N ∧\n        ((A ∩ Set.Icc 1 N).ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every infinite set satisfying the assumptions below obey\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0?$$",
+      "id": "lower-limit",
+      "lean_fragment": "∀ A : Set ℕ, A.Infinite →\n    Erdos41TripleSumsUnique A →\n    ∀ ε : ℝ, 0 < ε →\n      ∀ M : ℕ, ∃ N : ℕ, 1 ≤ N ∧ M ≤ N ∧\n        ((A ∩ Set.Icc 1 N).ncard : ℝ) < ε * (N : ℝ) ^ (1 / 3 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every positive real $\\varepsilon$ there are arbitrarily large positive integers $N$ with $A(N)<\\varepsilon N^{1/3}$.",
+      "id": "positive-thresholds",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n      ∀ M : ℕ, ∃ N : ℕ, 1 ≤ N ∧ M ≤ N ∧\n        ((A ∩ Set.Icc 1 N).ncard : ℝ) < ε * (N : ℝ) ^ (1 / 3 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d8a93af1f467e2e54a9b5127afac2f0af94b2ad6",
+  "reading": {
+    "en": {
+      "contribution": "A proof would give arbitrarily large positive prefix bounds below every positive normalized threshold for each infinite set satisfying triple-sum uniqueness. A disproof would exhibit one such set and a positive threshold that its normalized count meets or exceeds at every sufficiently large prefix.",
+      "credit": "Paul Erdős stated the cubic-growth question in 1985. In 1996 Martin Helm explicitly credited Erdős with the lower-limit conjecture and defined the sets using nondecreasing triples. Thomas F. Bloom indexed the counting formulation as Erdős Problem 41. Kevin O’Bryant restated it for odd orders using multisets of summands.",
+      "motivation": "Sidon asked how slowly sequences with uniquely represented sums could grow. At order three, the cube-root scale describes the corresponding size of a prefix. The question asks whether every eligible infinite set has arbitrarily large prefixes with normalized counts as small as desired.",
+      "statement": "For each positive integer $N$, write $A(N)=|A\\cap\\{1,\\ldots,N\\}|$. Does every infinite set satisfying the assumptions below obey\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0?$$\nEquivalently, for every positive real $\\varepsilon$ there are arbitrarily large positive integers $N$ with $A(N)<\\varepsilon N^{1/3}$.",
+      "title": "Erdős Problem 41 on the normalized lower limit for infinite Sidon sets of order three"
+    },
+    "zh": {
+      "contribution": "证明需对每个满足三项和唯一性的无穷集合及每个正阈值，找出任意大的前缀，使归一化计数低于该阈值。否证需给出一个满足假设的集合和一个正阈值，使每个充分大的前缀都至少达到该阈值。",
+      "credit": "Paul Erdős 于 1985 年写出三次增长问法。Martin Helm 在 1996 年用非降三元组定义这类集合，并把精确的下极限猜想归于 Erdős。Thomas F. Bloom 将计数问法编为 Erdős 第 41 题。Kevin O’Bryant 用加数多重集为奇数阶重述该问法。",
+      "motivation": "Sidon 问过，具有唯一加法表示的序列最慢能增长到什么程度。对三阶情形，立方根给出相应的前缀计数尺度。本题问每个满足条件的无穷集合是否都能在任意大的尺度上把归一化计数降到任给正阈值以下。",
+      "statement": "对每个正整数 $N$，记 $A(N)=|A\\cap\\{1,\\ldots,N\\}|$。满足下列假设的每个无穷集合是否都满足\n$$\\liminf_{N\\to\\infty}\\frac{A(N)}{N^{1/3}}=0?$$\n等价地，对每个正实数 $\\varepsilon$，都存在任意大的正整数 $N$，使得 $A(N)<\\varepsilon N^{1/3}$。",
+      "title": "Erdős 第 41 题：三阶无穷 Sidon 集的归一化计数下极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-204701-8ED9-CubeRootLowerLimitOfInfiniteOrderThreeSidonSets",
+  "review_scope": {
+    "boundary_cases": "模型允许零参与三项和，正前缀从一开始。重复加数按重数比较。N=1 的前缀有限，M=0 也须选择正的 N。",
+    "correspondence": {
+      "conclusion": "对每个正实数 ε 和每个自然数下界 M，存在 N≥max(1,M)，使其正前缀计数严格小于 ε 乘以 N 的立方根。",
+      "correspondence": "正分母使比值小于 ε 等价于乘开后的不等式。非负比值在每个尾段低于每个正阈值恰好刻画零下极限。前缀边界的单点变动在归一化后趋零。",
+      "definitions": "非降三元组是三项多重集的唯一排序表示。Set.Icc 1 N 是正整数闭前缀，和 A 的交集有限，ncard 计其元素数。",
+      "hypotheses": "全称量词遍及自然数集。每个 A 必须无穷，且任何两组三项多重集加数都来自 A 时，等和须推出两组一致。",
+      "reviewer": "site-review-N3MVW26Mo3W3A6Pd6Z_9240sGSLpdQ6D3yvfmDGVKao",
+      "scope": "固定范围为 E41 正文的无穷、恰好三项且允许重复的问法。26FA 登记 1977 和 1980 年原刊的零一系数、至多三项的子集和版本。",
+      "source_statement": "E41 网页正文与 Helm 1996 年作者摘要直接询问无穷三阶集合的正前缀立方根归一化下极限是否为零。1985 年第 77 页给出对应的序列增长问法。O’Bryant v2 §5.2 式（13）给出一维三阶的同一问题。"
+    },
+    "dependencies": "冻结 Lean 文件只导入 Mathlib，使用 Multiset 的 card、sum 和等式、Set.Infinite、Set.Icc、Set.ncard 和实数幂。",
+    "domains": "加数、M、N 均为自然数。N 至少为一。ε、转换后的计数和 N 的立方根均在实数域。",
+    "nonvacuity": "集合 {4^j | j∈ℕ} 无穷。三项和在各四进制位的系数至多为三，唯一展开决定重数。",
+    "preparer": "site-publication-d8a93af1f467e2e54a9b5127afac2f0af94b2ad6",
+    "reviewer": "site-review-N3MVW26Mo3W3A6Pd6Z_9240sGSLpdQ6D3yvfmDGVKao",
+    "source_sha256": "a6ceeca0d3df65fd3511c2a3c93bab262fb07f14438a01ce05f85dcb4aac2273",
+    "target_digest": "80962343d94556d2d2a325db5c68a304a2e8ba9954deee141d9f96304becb81b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős (1985), print p. 77, cubic growth for sequences of order three. Bloom, Erdős Problem 41, main statement. O’Bryant, arXiv:2607.23795v2, Section 1 and Section 5.2, equation (13), dimension one and order three.",
+    "path": "README.md",
+    "prior_credit": "Sidon introduced the underlying questions about representations and slow growth. Paul Erdős stated the cubic growth assertion in print in 1985. Martin Helm explicitly attributed the multiset lower-limit conjecture to Erdős in 1996. Thomas F. Bloom indexed the counting question as E41. Kevin O’Bryant restated it for odd orders in 2026.",
+    "revision": "d8a93af1f467e2e54a9b5127afac2f0af94b2ad6",
+    "sha256": "a6ceeca0d3df65fd3511c2a3c93bab262fb07f14438a01ce05f85dcb4aac2273"
+  },
+  "source_digest": "a6ceeca0d3df65fd3511c2a3c93bab262fb07f14438a01ce05f85dcb4aac2273",
+  "sources": {
+    "README.md": {
+      "sha256": "a6ceeca0d3df65fd3511c2a3c93bab262fb07f14438a01ce05f85dcb4aac2273"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Erdos41TripleSumsUnique (A : Set ℕ) : Prop :=\n  ∀ I J : Multiset ℕ,\n    (∀ i ∈ I, i ∈ A) →\n    (∀ j ∈ J, j ∈ A) →\n    I.card = 3 →\n    J.card = 3 →\n    I.sum = J.sum →\n    I = J\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : Set ℕ, A.Infinite →\n    Erdos41TripleSumsUnique A →\n    ∀ ε : ℝ, 0 < ε →\n      ∀ M : ℕ, ∃ N : ℕ, 1 ≤ N ∧ M ≤ N ∧\n        ((A ∩ Set.Icc 1 N).ncard : ℝ) < ε * (N : ℝ) ^ (1 / 3 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "80962343d94556d2d2a325db5c68a304a2e8ba9954deee141d9f96304becb81b"
+  },
+  "target_id": "proposition"
+}
